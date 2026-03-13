@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MECHANICUM</title>
+  <meta name="description" content="Autonomous software foundry." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --fg: #c8c8c8;
+      --dim: #444;
+      --accent: #e8e8e8;
+      --rule: #1e1e1e;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100vh;
+      padding: 48px;
+      letter-spacing: 0.01em;
+    }
+
+    /* Subtle scanline texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.03) 2px,
+        rgba(0,0,0,0.03) 4px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+    }
+
+    /* ── Header ── */
+    header {
+      opacity: 0;
+      animation: fadeup 0.8s ease forwards;
+      animation-delay: 0.1s;
+    }
+
+    .logotype {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .logotype span {
+      color: var(--dim);
+    }
+
+    /* ── Main ── */
+    main {
+      margin-top: 80px;
+    }
+
+    .tagline {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeup 0.8s ease forwards;
+      animation-delay: 0.3s;
+    }
+
+    .rule {
+      width: 40px;
+      height: 1px;
+      background: var(--rule);
+      margin: 28px 0;
+      opacity: 0;
+      animation: fadein 0.8s ease forwards;
+      animation-delay: 0.5s;
+    }
+
+    .product-line {
+      opacity: 0;
+      animation: fadeup 0.8s ease forwards;
+      animation-delay: 0.6s;
+    }
+
+    .product-label {
+      font-size: 10px;
+      color: var(--dim);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .product {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .product-name {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+    }
+
+    .product-status {
+      font-size: 10px;
+      color: var(--dim);
+      letter-spacing: 0.2em;
+    }
+
+    .product-status::before {
+      content: '// ';
+      color: #2a2a2a;
+    }
+
+    /* ── Footer ── */
+    footer {
+      opacity: 0;
+      animation: fadein 1s ease forwards;
+      animation-delay: 1s;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .footer-left {
+      font-size: 10px;
+      color: #2e2e2e;
+      letter-spacing: 0.15em;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 7px;
+      height: 12px;
+      background: var(--dim);
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 1.1s step-end infinite;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeup {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadein {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 32px 24px; }
+      footer { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header>
+      <div class="logotype">MECHANICUM<span>.com</span></div>
+    </header>
+
+    <main>
+      <div class="tagline">Autonomous software foundry</div>
+
+      <div class="rule"></div>
+
+      <div class="product-line">
+        <div class="product-label">first system</div>
+        <div class="product">
+          <span class="product-name">GLUON</span>
+          <span class="product-status">releasing soon</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-left">mechanicum.com<span class="cursor"></span></div>
+  </footer>
+
+</body>
+</html>
